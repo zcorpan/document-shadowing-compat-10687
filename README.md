@@ -108,6 +108,18 @@ differs from A beyond the A/A2 noise (`out/flags.json`). `review/` has an A|B im
 - rajhlinky.wz.cz: today the host's floating ad script fails on `<iframe name=body>`; with blocking
   it renders ([review image](review/4d9092e1fa33.jpg)).
 
+## 5. Local build without `[LegacyOverrideBuiltIns]`
+
+`ffcompare_build.py` loaded the same 147 pages four times: Firefox Nightly with the pref off (A,
+A2) and on (B), as above, and a local Firefox build that drops
+`[LegacyOverrideBuiltIns]` from `HTMLDocument`
+([bug 1923580](https://bugzil.la/1923580)) (C). `ffanalyze.py` flagged 16 pages for each of B
+and C (`out-build/flags-B.json`, `out-build/flags-C.json`). 13 are flagged for both, with the same
+script errors gone, including zipperenzo.nl and rajhlinky.wz.cz. The other three each way only
+read `cookie`, `hidden` or `title`, which B and C both protect, and their differences are noise:
+an 8px height difference, slideshow timing and an extra CSP report-only message for C; a React
+hydration error and pixel differences for B. On these pages, C breaks nothing that B doesn't.
+
 ## Variants
 
 - Drop `[LegacyOverrideBuiltIns]` from `Document` (Web IDL's default named property visibility):
@@ -147,6 +159,9 @@ bq query --use_legacy_sql=false --format=csv --max_rows=100000 < queries/4872-pa
 .venv/bin/python detect_expando.py data/httparchive-urls.txt data/detect-expando-httparchive.jsonl 4
 .venv/bin/python ffcompare.py data/compare-urls-0.txt out   # and -1, -2, -3
 .venv/bin/python ffanalyze.py out > out/flags.json
+.venv/bin/python ffcompare_build.py FIREFOX_BINARY <(cat data/compare-urls-*.txt) out-build
+.venv/bin/python ffanalyze.py out-build B > out-build/flags-B.json
+.venv/bin/python ffanalyze.py out-build C > out-build/flags-C.json
 python3 summarize.py
 ```
 

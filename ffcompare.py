@@ -15,8 +15,8 @@ MEASURE = """return {
 }"""
 
 
-def run(url, block, shot):
-    b = Browser(block=block)
+def run(url, block, shot, binary=None):
+    b = Browser(block=block, **({"binary": binary} if binary else {}))
     try:
         b.d.set_window_size(1366, 900)
         with cf.ThreadPoolExecutor(1) as ex:

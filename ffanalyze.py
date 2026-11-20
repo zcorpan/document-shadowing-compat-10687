@@ -1,12 +1,14 @@
-"""Flag pages whose blocking run (B) differs from today's behavior (A) beyond the noise between the
-two runs of today's behavior (A, A2): new JS errors, body text length, scroll size, screenshot.
+"""Flag pages whose blocking run (B, or LABEL) differs from today's behavior (A) beyond the noise
+between the two runs of today's behavior (A, A2): new JS errors, body text length, scroll size,
+screenshot.
 
-Usage: ffanalyze.py OUTDIR > flags.json
+Usage: ffanalyze.py OUTDIR [LABEL] > flags.json
 """
 import json, os, re, sys
 from PIL import Image, ImageChops
 
 outdir = sys.argv[1]
+label = sys.argv[2] if len(sys.argv) > 2 else "B"
 
 
 def norm(e):
@@ -28,8 +30,8 @@ def diff_ratio(a, b):
 rows = []
 for l in open(os.path.join(outdir, "results.jsonl")):
     r = json.loads(l)
-    A, A2, B = r["A"], r["A2"], r["B"]
-    shots = {k: os.path.join(outdir, "shots", f"{r['id']}-{k}.png") for k in ("A", "A2", "B")}
+    A, A2, B = r["A"], r["A2"], r[label]
+    shots = {k: os.path.join(outdir, "shots", f"{r['id']}-{k}.png") for k in ("A", "A2", label)}
     row = {"url": r["url"], "id": r["id"], "load_error": [A.get("load_error"), A2.get("load_error"), B.get("load_error")]}
     if all("text" in x for x in (A, A2, B)):
         ea = {norm(e) for e in A["errors"]} | {norm(e) for e in A2["errors"]}
@@ -42,7 +44,7 @@ for l in open(os.path.join(outdir, "results.jsonl")):
         row["height_change"] = abs(B["h"] - A["h"]) > max(noise_h * 2, 50)
         row["form_img_change"] = (A["forms"], A["imgs"]) != (B["forms"], B["imgs"])
         n = diff_ratio(shots["A"], shots["A2"])
-        d = diff_ratio(shots["A"], shots["B"])
+        d = diff_ratio(shots["A"], shots[label])
         row["pixels"] = [n, d]
         row["pixel_change"] = n is not None and d is not None and d > max(2 * n, 0.01)
         row["flag"] = bool(row["new_errors"] or row["gone_errors"] or row["text_change"]

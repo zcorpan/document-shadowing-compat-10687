@@ -25,9 +25,9 @@ def scrub(s):
 
 
 class Browser:
-    def __init__(self, block, preload=False, headless=True):
+    def __init__(self, block, preload=False, headless=True, binary=FIREFOX):
         o = Options()
-        o.binary_location = FIREFOX
+        o.binary_location = binary
         if headless:
             o.add_argument("-headless")
         o.enable_bidi = True
