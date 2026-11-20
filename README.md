@@ -153,3 +153,7 @@ python3 summarize.py
 `data/cc-hits-v1.jsonl` is an earlier scan whose prefilter matched lowercase attribute names only;
 the final scan found the same 24 pages. `ff_probe.py` showed that Firefox's "shadowing blocked"
 console warning doesn't reach WebDriver BiDi, which is why detection uses the preload.
+
+## License
+
+MIT, see [LICENSE](LICENSE), for the scripts, analysis and text written for this research. Content from the crawl and the live web (`queries/`, `crawl/`, screenshots, page snippets) and third-party code (`vendor/`) belongs to its owners and isn't covered.
