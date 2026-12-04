@@ -29,6 +29,8 @@ def state(r):
         return "counter fired, no access seen"
     if acc:
         return "counter didn't fire, access seen (%s)" % where
+    if "Timeout" in (r["plain"].get("error") or "") and "Timeout" in (r["A"].get("error") or ""):
+        return "page didn't load (no DOMContentLoaded in 30 s, both visits)"
     return "counter didn't fire, no access seen"
 
 
@@ -55,5 +57,22 @@ for r in rows:
     g = "access seen" if f["shadow"] else ("timed out" if f["load_error"] else "loaded, no access seen")
     groups[g][state(r)] += 1
 out["first_run_pages"] = {g: dict(c.most_common()) for g, c in groups.items()}
+# The same per page: the most telling state of its desktop and mobile pairs, in this order.
+ORDER = ["counter fired, access seen (top)", "counter didn't fire, access seen (top)", "counter fired, access seen (top+child frame)",
+         "counter fired, access seen (child frame)", "counter fired, no access seen",
+         "page didn't load (no DOMContentLoaded in 30 s, both visits)", "counter didn't fire, no access seen", "error"]
+best = {}
+for r in rows:
+    f = first.get(resolve(r["page"]))
+    if f is None or not r.get("root"):
+        continue
+    g = "access seen" if f["shadow"] else ("timed out" if f["load_error"] else "loaded, no access seen")
+    st = state(r)
+    k = (g, resolve(r["page"]))
+    best[k] = min(best.get(k, st), st, key=lambda x: ORDER.index(x) if x in ORDER else len(ORDER))
+by_page = collections.defaultdict(collections.Counter)
+for (g, _), st in best.items():
+    by_page[g][st] += 1
+out["first_run_pages_by_page"] = {g: dict(c.most_common()) for g, c in by_page.items()}
 json.dump(out, open("data/summary-chrome.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

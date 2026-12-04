@@ -1,0 +1,201 @@
+{
+ "chrome": {
+  "pairs": 992,
+  "ratings (pairs)": {
+   "no visible change": 930,
+   "worse": 43,
+   "not assessable": 13,
+   "improved": 5,
+   "neutral": 1
+  },
+  "ratings (distinct pages)": {
+   "no visible change": 677,
+   "worse": 31,
+   "not assessable": 10,
+   "improved": 4,
+   "neutral": 1
+  },
+  "ratings (sites)": {
+   "no visible change": 363,
+   "worse": 7,
+   "not assessable": 6,
+   "improved": 2,
+   "neutral": 1
+  },
+  "causes": {
+   "improved: Google Translate widget starts": {
+    "pairs": 5,
+    "pages": 4,
+    "sites": [
+     "suadmondaily.blogspot.com",
+     "zipperenzo.nl"
+    ]
+   },
+   "no visible change: menu frame reads document.forms": {
+    "pairs": 3,
+    "pages": 2,
+    "sites": [
+     "announce.incheon.go.kr",
+     "minwon.chungnam.go.kr"
+    ]
+   },
+   "worse: free host's ad over text": {
+    "pairs": 1,
+    "pages": 1,
+    "sites": [
+     "rajhlinky.wz.cz"
+    ]
+   },
+   "worse: when calendar script": {
+    "pairs": 42,
+    "pages": 30,
+    "sites": [
+     "diariooficial.gob.mx",
+     "diariooficial.segob.gob.mx",
+     "dof.gob.mx",
+     "elwierda.co.za",
+     "madhubanmurli.net",
+     "szemelyisegek.hu"
+    ]
+   }
+  },
+  "worse share of crawl": {
+   "2026-09-01 desktop": {
+    "worse pages": 13,
+    "pages": 21352534,
+    "percent": 6.1e-05,
+    "counter pages": 337,
+    "percent of counter pages": 3.9
+   },
+   "2026-09-01 mobile": {
+    "worse pages": 16,
+    "pages": 28328765,
+    "percent": 5.6e-05,
+    "counter pages": 364,
+    "percent of counter pages": 4.4
+   },
+   "2026-10-01 desktop": {
+    "worse pages": 14,
+    "pages": 21887961,
+    "percent": 6.4e-05,
+    "counter pages": 620,
+    "percent of counter pages": 2.3
+   },
+   "2026-10-01 mobile": {
+    "worse pages": 15,
+    "pages": 28162076,
+    "percent": 5.3e-05,
+    "counter pages": 477,
+    "percent of counter pages": 3.1
+   },
+   "2026-11-01 desktop": {
+    "worse pages": 11,
+    "pages": 21394877,
+    "percent": 5.1e-05,
+    "counter pages": 458,
+    "percent of counter pages": 2.4
+   },
+   "2026-11-01 mobile": {
+    "worse pages": 11,
+    "pages": 27178798,
+    "percent": 4e-05,
+    "counter pages": 372,
+    "percent of counter pages": 3.0
+   }
+  }
+ },
+ "firefox": {
+  "pairs": 479,
+  "ratings (pairs)": {
+   "no visible change": 467,
+   "not assessable": 6,
+   "improved": 4,
+   "worse": 1,
+   "neutral": 1
+  },
+  "ratings (distinct pages)": {
+   "no visible change": 467,
+   "not assessable": 6,
+   "worse": 1,
+   "neutral": 1,
+   "improved": 4
+  },
+  "ratings (sites)": {
+   "no visible change": 313,
+   "not assessable": 6,
+   "worse": 1,
+   "neutral": 1,
+   "improved": 3
+  },
+  "causes": {
+   "improved: Google Translate widget starts": {
+    "pairs": 4,
+    "pages": 4,
+    "sites": [
+     "raridurgapura.org",
+     "suadmondaily.blogspot.com",
+     "zipperenzo.nl"
+    ]
+   },
+   "no visible change: menu frame reads document.forms": {
+    "pairs": 2,
+    "pages": 2,
+    "sites": [
+     "announce.incheon.go.kr",
+     "minwon.chungnam.go.kr"
+    ]
+   },
+   "worse: free host's ad over text": {
+    "pairs": 1,
+    "pages": 1,
+    "sites": [
+     "rajhlinky.wz.cz"
+    ]
+   }
+  },
+  "worse share of crawl": {
+   "2026-09-01 desktop": {
+    "worse pages": 0,
+    "pages": 21352534,
+    "percent": 0.0,
+    "counter pages": 337,
+    "percent of counter pages": 0.0
+   },
+   "2026-09-01 mobile": {
+    "worse pages": 0,
+    "pages": 28328765,
+    "percent": 0.0,
+    "counter pages": 364,
+    "percent of counter pages": 0.0
+   },
+   "2026-10-01 desktop": {
+    "worse pages": 1,
+    "pages": 21887961,
+    "percent": 5e-06,
+    "counter pages": 620,
+    "percent of counter pages": 0.2
+   },
+   "2026-10-01 mobile": {
+    "worse pages": 0,
+    "pages": 28162076,
+    "percent": 0.0,
+    "counter pages": 477,
+    "percent of counter pages": 0.0
+   },
+   "2026-11-01 desktop": {
+    "worse pages": 0,
+    "pages": 21394877,
+    "percent": 0.0,
+    "counter pages": 458,
+    "percent of counter pages": 0.0
+   },
+   "2026-11-01 mobile": {
+    "worse pages": 0,
+    "pages": 27178798,
+    "percent": 0.0,
+    "counter pages": 372,
+    "percent of counter pages": 0.0
+   }
+  }
+ }
+}

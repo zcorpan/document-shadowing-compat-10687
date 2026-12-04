@@ -13,3 +13,23 @@ security/
 status_update.py
 compare_loop.sh
 compare_firefox_loop.sh
+
+# Review images showing the tester's UI language (Google Translate) or country (geolocated consent dialogs)
+/out-chrome/review/103.png
+/out-chrome/review/243.png
+/out-chrome/review/273.png
+/out-chrome/review/378.png
+/out-chrome/review/880.png
+/out-firefox/review/119.png
+/out-firefox/review/212.png
+/out-firefox/review/243.png
+/out-firefox/review/378.png
+/out-firefox/review/418.png
+/out-firefox/review/684.png
+/out-firefox/review/788.png
+/out-firefox/review/808.png
+/out-firefox/review/880.png
+/out-firefox/review/971.png
+/out-chrome/recheck/*.png.*.png
+# nudity detector false positive (computer shop banners), rated no visible change
+/out-chrome/review/613.png

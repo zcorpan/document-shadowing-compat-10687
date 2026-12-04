@@ -6,7 +6,8 @@
  },
  "states": {
   "counter fired, access seen (top)": 1252,
-  "counter didn't fire, no access seen": 154,
+  "counter didn't fire, no access seen": 78,
+  "page didn't load (no DOMContentLoaded in 30 s, both visits)": 76,
   "counter fired, access seen (child frame)": 73,
   "counter fired, no access seen": 3,
   "counter didn't fire, access seen (top)": 2,
@@ -106,13 +107,34 @@
    "counter fired, no access seen": 2
   },
   "timed out": {
-   "counter didn't fire, no access seen": 48,
-   "counter fired, access seen (top)": 10
+   "page didn't load (no DOMContentLoaded in 30 s, both visits)": 47,
+   "counter fired, access seen (top)": 10,
+   "counter didn't fire, no access seen": 1
   },
   "access seen": {
    "counter fired, access seen (top)": 238,
-   "counter didn't fire, no access seen": 8,
+   "counter didn't fire, no access seen": 7,
    "counter fired, access seen (child frame)": 5,
+   "counter didn't fire, access seen (top)": 1,
+   "page didn't load (no DOMContentLoaded in 30 s, both visits)": 1
+  }
+ },
+ "first_run_pages_by_page": {
+  "loaded, no access seen": {
+   "counter fired, access seen (top)": 110,
+   "counter didn't fire, no access seen": 9,
+   "counter fired, access seen (child frame)": 2,
+   "counter fired, no access seen": 1
+  },
+  "timed out": {
+   "page didn't load (no DOMContentLoaded in 30 s, both visits)": 24,
+   "counter fired, access seen (top)": 5,
+   "counter didn't fire, no access seen": 1
+  },
+  "access seen": {
+   "counter fired, access seen (top)": 134,
+   "counter didn't fire, no access seen": 4,
+   "counter fired, access seen (child frame)": 3,
    "counter didn't fire, access seen (top)": 1
   }
  }

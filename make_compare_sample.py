@@ -4,6 +4,7 @@ Clusters of one site template are capped: at most CAP pairs per registrable doma
 Strata: 'non-attribute' (a name other than a Document attribute), 'child frame', 'top'."""
 import json, os, urllib.parse
 from props import CATEGORY, kind
+from pages import resolve
 
 OUT = "data/compare-chrome.jsonl"
 CLUSTERS = {"partcommunity.com"}
@@ -17,18 +18,18 @@ def stratum(names, frames):
 
 
 have = [json.loads(l) for l in open(OUT)] if os.path.exists(OUT) else []
-seen = {(r["page"], r["client"]) for r in have}
+seen = {(resolve(r["page"]), r["client"]) for r in have}
 count = {}
 for r in have:
-    d = ".".join(urllib.parse.urlsplit(r["page"]).hostname.split(".")[-2:])
+    d = ".".join(urllib.parse.urlsplit(resolve(r["page"])).hostname.split(".")[-2:])
     count[d] = count.get(d, 0) + 1
 new = []
 for l in open("data/detect-chrome.jsonl"):
     r = json.loads(l)
     sh = r.get("A", {}).get("shadow", [])
-    if not sh or (r["page"], r["client"]) in seen:
+    if not sh or (resolve(r["page"]), r["client"]) in seen:
         continue
-    d = ".".join(urllib.parse.urlsplit(r["page"]).hostname.split(".")[-2:])
+    d = ".".join(urllib.parse.urlsplit(resolve(r["page"])).hostname.split(".")[-2:])
     if d in CLUSTERS:
         if count.get(d, 0) >= CAP:
             continue

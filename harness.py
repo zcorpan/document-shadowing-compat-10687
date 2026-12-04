@@ -6,9 +6,15 @@ import change, dns_check
 
 MEASURE_JS = """
 () => {
-  // Read through Document.prototype: named elements can shadow document.title, .body, etc.
-  const g = (n) => Object.getOwnPropertyDescriptor(Document.prototype, n).get.call(document);
-  const de = g('documentElement'), body = g('body'), q = Document.prototype.querySelectorAll;
+  // Read through document's prototype chain: named elements can shadow document.title, .body,
+  // etc., and some pages replace the Document global.
+  const g = (n) => {
+    for (let o = Object.getPrototypeOf(document); o; o = Object.getPrototypeOf(o)) {
+      const d = Object.getOwnPropertyDescriptor(o, n);
+      if (d) return d.get ? d.get.call(document) : d.value;
+    }
+  };
+  const de = g('documentElement'), body = g('body'), q = g('querySelectorAll');
   return {
     url: location.href,
     contentType: g('contentType'),
