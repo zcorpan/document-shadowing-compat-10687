@@ -13,8 +13,20 @@ Firefox Nightly has implemented this since Firefox 143
 `Object.prototype` names. All numbers below come from files in this repo; `summarize.py` recomputes
 them into `data/summary.json`.
 
+## What this research did
+
+1. Listed the 294 root pages in the 2026-10-01 HTTP Archive crawl that hit Chrome's use counter for
+   a shadowed `document` property, and scanned a 12-WARC Common Crawl sample for named elements
+   whose names are on `document`'s prototype chain (24 pages).
+2. Loaded those pages in Firefox Nightly with a script that logs every read or write of a shadowed
+   name in the top-level document during load.
+3. Loaded the 147 pages that made such an access with Firefox's blocking off and on, and in a local
+   build without `[LegacyOverrideBuiltIns]`, and reviewed the pages that differed by eye.
+
 ## Summary
 
+- Verdict: blocking shadowing for the whole prototype chain made no compared page worse and fixed
+  2. The one risk found is Chrome's `when`, which would break 3 pages in a browser that has it.
 - Names other than `Document` attributes basically don't get shadowed in practice. Across 294 HTTP
   Archive pages that hit Chrome's counter and 24 Common Crawl pages with a shadowing named element,
   the only such name accessed on load was `when` (3 pages): a method only Chrome has, from the
@@ -62,7 +74,10 @@ pref: same results in the top-level document. The preload didn't run in child fr
 covers top-level documents only.
 
 `detect.py` loaded the 294 HTTP Archive URLs (31 hit the 30 s load timeout; events up to then are
-recorded) and the 24 Common Crawl URLs:
+recorded) and the 24 Common Crawl URLs. 142 of the HTTP Archive pages accessed a shadowed name.
+The other 152 didn't: 30 of them hit the timeout first, and 122 loaded without one. Those may
+access it in a child frame or after load, which detection doesn't cover, or their content may have
+changed since the crawl. The pages that did access one:
 
 | Name | Pages (HTTP Archive) | Main callers |
 |---|---|---|
@@ -91,7 +106,8 @@ elements, and no name matched.
 ## 4. Before/after in Firefox Nightly
 
 `ffcompare.py` loaded each of the 147 pages that accessed a shadowed name (142 HTTP Archive, 5
-Common Crawl) three times at 1366×900: pref off (A, A2) and pref on (B). It recorded JS errors,
+Common Crawl) three times at 1366×900: twice with the pref off (A and A2, so differences between them are the
+page's own noise, like ads and carousels) and once with it on (B). It recorded JS errors,
 text length, scroll size and a full-page screenshot. `ffanalyze.py` flagged 16 pages where B
 differs from A beyond the A/A2 noise (`out/flags.json`). `review/` has an A|B image per flagged page
 (A left, B right) and `review/ratings.csv` has the ratings:
@@ -113,7 +129,7 @@ differs from A beyond the A/A2 noise (`out/flags.json`). `review/` has an A|B im
 `ffcompare_build.py` loaded the same 147 pages four times: Firefox Nightly with the pref off (A,
 A2) and on (B), as above, and a local Firefox build that drops
 `[LegacyOverrideBuiltIns]` from `HTMLDocument`
-([bug 1923580](https://bugzil.la/1923580)) (C). `ffanalyze.py` flagged 16 pages for each of B
+([bug 1923580](https://bugzil.la/1923580)), labeled C. `ffanalyze.py` flagged 16 pages for each of B
 and C (`out-build/flags-B.json`, `out-build/flags-C.json`). 13 are flagged for both, with the same
 script errors gone, including zipperenzo.nl and rajhlinky.wz.cz. The other three each way only
 read `cookie`, `hidden` or `title`, which B and C both protect, and their differences are noise:
@@ -126,7 +142,7 @@ hydration error and pixel differences for B. On these pages, C breaks nothing th
   nothing on the prototype chain is shadowed, including members added later and properties scripts
   add. The simplest spec change. Each new member on `Document`, `Node`, `EventTarget` or
   `Object.prototype` then also stops pages that use that name for a form from finding it, as `when`
-  shows (3 of 263 loaded counter pages in this sample).
+  shows (3 of the 263 HTTP Archive pages that loaded without a timeout).
 - A fixed list (e.g. today's standard members): new members stay shadowable, so adding them stays as
   safe as today, but they aren't protected against clobbering.
 
@@ -138,6 +154,7 @@ script-added property, so the before/after comparison applies to dropping
 ## Not covered
 
 - Accesses after load or on interaction (form submission, clicks), and child frames for detection.
+  This may be why 122 pages that hit the counter in the crawl showed no access.
 - Pages that use the Chrome-only `when` were measured in Firefox, which doesn't have it; their
   breakage is inferred from their code.
 - Script-added properties were checked in Firefox only (a polyfill that only runs in Chrome or
@@ -147,7 +164,7 @@ script-added property, so the before/after comparison applies to dropping
 
 ## Reproduce
 
-This run was done with the [`httparchive` skill](https://github.com/zcorpan/web-platform-skills/blob/main/docs/httparchive.md). The steps below are standalone and rerun the same analysis without the skill.
+This research was done with the [`httparchive` skill](https://github.com/zcorpan-ai/web-platform-skills/blob/main/docs/httparchive.md). The steps below are standalone and rerun the same analysis without the skill.
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install warcio selectolax selenium pillow
