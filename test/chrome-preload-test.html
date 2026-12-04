@@ -1,0 +1,37 @@
+<!doctype html>
+<title>t</title>
+<form name=cookie></form>
+<img name=title src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<iframe name=body src="about:blank"></iframe>
+<img id=links name=x src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+<form name=forms></form><form name=forms></form>
+<form name=when><select name=month><option>a<option>b</select></form>
+<iframe id=xo></iframe>
+<script>
+const r = {};
+const t = (k, f) => { try { r[k] = f(); } catch (e) { r[k] = "throws " + e.name; } };
+const kind = (v) => v === null ? "null" : v === undefined ? "undefined" : v === window.frames[0] ? "frame0" :
+  (v && v.constructor && v.constructor.name) || typeof v;
+t("cookie", () => kind(document.cookie));
+t("title", () => kind(document.title));
+t("body", () => kind(document.body));
+t("links", () => kind(document.links));
+t("forms", () => kind(document.forms) + ":" + (document.forms && document.forms.length));
+t("forms0", () => kind(document.forms && document.forms[0]));
+t("when", () => kind(document.when));
+t("whenMonth", () => String(document.when.month.selectedIndex));
+t("cookieAssign", () => { document.cookie = "a=1"; return "ok"; });
+t("cookieSet", () => document.cookie === "" || kind(document.cookie) !== "String" ? "ignored-or-shadowed" : "set");
+t("hidden", () => kind(document.hidden));
+const f = document.createElement("form"); f.name = "hidden"; document.documentElement.append(f);
+t("hiddenAfterAdd", () => kind(document.hidden));
+f.remove();
+t("hiddenAfterRemove", () => kind(document.hidden));
+t("defineReferrer", () => { Object.defineProperty(document, "referrer", {configurable: true, get() { return "shim"; }}); return "ok"; });
+t("referrerShim", () => String(document.referrer));
+t("referrerDesc", () => typeof Object.getOwnPropertyDescriptor(document, "referrer").get);
+t("deleteReferrer", () => String(delete document.referrer));
+t("createElement", () => typeof document.createElement);
+document.getElementById("xo").src = location.href.replace("127.0.0.1", "localhost").replace("chrome-preload-test.html", "chrome-preload-frame.html");
+window.addEventListener("message", (e) => { r.frame = e.data; console.log("RESULT " + JSON.stringify(r)); });
+</script>

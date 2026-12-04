@@ -1,0 +1,8 @@
+<!doctype html>
+<form name=cookie></form><img name=title src=data:,>
+<iframe src="chrome-probe-frame.html"></iframe>
+<script>
+console.log('RESULT ' + JSON.stringify({
+  cookie: String(document.cookie), title: typeof document.title,
+  own: Object.getOwnPropertyNames(document).includes('cookie')}));
+</script>

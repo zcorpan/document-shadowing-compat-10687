@@ -3,3 +3,13 @@ __pycache__/
 out*/shots/
 *.log
 .publish-terms
+out*/**/shots/
+out*/**/review-nsfw/
+skill-notes.md
+skill-local.diff
+status.html
+.DS_Store
+security/
+status_update.py
+compare_loop.sh
+compare_firefox_loop.sh

@@ -42,6 +42,37 @@ them into `data/summary.json`.
   `[LegacyOverrideBuiltIns]`, but not by Firefox's implementation) never collided with a named
   element on the 294 HTTP Archive pages.
 
+## Expansion run (in progress, 2026-12)
+
+Scope agreed at kickoff, so a new session can resume:
+
+- Pages: every root and secondary page that hit counter 4872 in the 2026-09-01, 2026-10-01 or
+  2026-11-01 crawl, desktop and mobile (`queries/4872-pages-3crawls.sql`, 0.575 TiB): 1,085
+  distinct pages on 585 sites, 1,485 page and client pairs (`crawl/chrome-pairs.jsonl`), including
+  the 294 above.
+- Detection in Chrome Canary 161 (`detect_chrome.py`), each pair loaded as the crawl's client
+  (mobile: 360×640, DPR 3, mobile UA): once plain, reading whether Chrome's own counter 4872 fires
+  (trace), and once with `preload_chrome.js` (mode A, today's behavior) in every frame, logging
+  which names each frame reads or writes while a named element shadows them. This explains the
+  122 pages above with no detected access.
+- Before/after on pages that access a shadowed name: Chrome, A and A2 with the preload in mode A
+  and B in mode B (named elements don't shadow), so `when` and other Chrome-only names, frames and
+  mobile are covered; plus Firefox Nightly with the pref off (A, A2) and on (B) for desktop pages.
+- Budget: 3 TiB for the whole expansion, including follow-up queries.
+- Origin of `[LegacyOverrideBuiltIns]` on `Document` (web-archeologist): added in 2009
+  ([f355f4a](https://github.com/whatwg/html/commit/f355f4a44cb833de93a52ce37eed8cc2d5f9c8c2)) to
+  match IE, tested with `<iframe name=body>`; no site was named. `Window` got the same the same day
+  ([3ec3a2c](https://github.com/whatwg/html/commit/3ec3a2c694d452d84ccf9794fc668423b7fef5f1)) and
+  lost it in 2010 after browser testing
+  ([5589d42](https://github.com/whatwg/html/commit/5589d4236f27ecc643c3b97f5d4f7080ba8ce721)).
+  In whatwg/html#2212 (2018) bzbarsky noted IE no longer seemed to do it on `Document`.
+
+`test/run_chrome_preload_test.py` checks the preload: mode A matches Chrome without it, and mode B
+matches Firefox Nightly with the pref on, on `test/chrome-preload-test.html` (including a
+cross-origin child frame). Two known differences come from the accessor being non-configurable:
+several elements with one name give an `Array` in mode A (Chrome gives an `HTMLCollection`), and
+`delete document.<name>` returns false after a page redefines it.
+
 ## 1. Use counter and HTTP Archive
 
 Chrome's `DOMClobberedShadowedDocumentPropertyAccessed` (4872) fires when the `document` named

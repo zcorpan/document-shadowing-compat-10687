@@ -1,0 +1,119 @@
+{
+ "pairs": 1485,
+ "by_client": {
+  "desktop": 792,
+  "mobile": 693
+ },
+ "states": {
+  "counter fired, access seen (top)": 1252,
+  "counter didn't fire, no access seen": 154,
+  "counter fired, access seen (child frame)": 73,
+  "counter fired, no access seen": 3,
+  "counter didn't fire, access seen (top)": 2,
+  "error": 1
+ },
+ "names": {
+  "scripts": {
+   "pages": 328,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "forms": {
+   "pages": 293,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "cookie": {
+   "pages": 139,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "hidden": {
+   "pages": 106,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "title": {
+   "pages": 46,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "when": {
+   "pages": 30,
+   "category": "EventTarget",
+   "kind": "method"
+  },
+  "body": {
+   "pages": 13,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "head": {
+   "pages": 9,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "all": {
+   "pages": 8,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "links": {
+   "pages": 5,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "domain": {
+   "pages": 5,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "images": {
+   "pages": 2,
+   "category": "Document",
+   "kind": "attribute"
+  },
+  "constructor": {
+   "pages": 1,
+   "category": "Object",
+   "kind": "attribute"
+  },
+  "referrer": {
+   "pages": 1,
+   "category": "Document",
+   "kind": "attribute"
+  }
+ },
+ "non_document_attribute_names": {
+  "when": {
+   "pages": 30,
+   "category": "EventTarget",
+   "kind": "method"
+  },
+  "constructor": {
+   "pages": 1,
+   "category": "Object",
+   "kind": "attribute"
+  }
+ },
+ "distinct_pages_with_access": 986,
+ "distinct_pages": 1085,
+ "first_run_pages": {
+  "loaded, no access seen": {
+   "counter fired, access seen (top)": 149,
+   "counter didn't fire, no access seen": 18,
+   "counter fired, access seen (child frame)": 3,
+   "counter fired, no access seen": 2
+  },
+  "timed out": {
+   "counter didn't fire, no access seen": 48,
+   "counter fired, access seen (top)": 10
+  },
+  "access seen": {
+   "counter fired, access seen (top)": 238,
+   "counter didn't fire, no access seen": 8,
+   "counter fired, access seen (child frame)": 5,
+   "counter didn't fire, access seen (top)": 1
+  }
+ }
+}
