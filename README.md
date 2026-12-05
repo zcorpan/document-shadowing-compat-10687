@@ -19,23 +19,27 @@ member of `HTMLDocument` and its ancestors (attributes, methods, event handlers,
 
 - In Firefox the change looks web compatible. On 479 desktop page loads (all pages that read a
   shadowed name, minus most of one cluster), 1 page got worse, cosmetically, and 4 improved.
-- In Chrome the same change breaks one thing: an old calendar script on a form named `when`. It's on
-  30 pages, 4 sites (Mexico's official gazette, Diario Oficial de la Federación, on three hosts, and
-  3 small sites). With the cosmetic page, Chrome makes 11–16 pages worse per crawl and client,
-  about 0.00005% of all pages, or 2–4% of the pages that hit Chrome's counter. Chrome has `EventTarget.prototype.when` (the Observable API),
-  so without shadowing `document.when` is that method and the script throws. Firefox and Safari
-  don't have `when`.
+- In Chrome the change also looks web compatible. It breaks one thing: an old calendar script on a
+  form named `when`. It's on 30 pages, 4 sites (Mexico's official gazette, Diario Oficial de la
+  Federación, on three hosts, and 3 small sites). With the cosmetic page, Chrome makes 11–16 pages
+  worse per crawl and client, about 0.00005% of all pages, or 2–4% of the pages that hit Chrome's
+  counter. Chrome has `EventTarget.prototype.when` (the Observable API), so without shadowing
+  `document.when` is that method and the script throws. Firefox and Safari don't have `when`.
 - Everything else scripts read through shadowing is a `Document` attribute, and the scripts expect
   the real property. In practice the change fixes analytics, Google Translate and ad scripts more
   often than it breaks anything.
 
-That makes `when` the deciding case. To keep it working, a browser shipping the change would need
-one of three things:
-- leave `EventTarget` (or `when`) shadowable;
-- get the four sites fixed (the gazette is one owner);
-- accept a broken date picker on them.
+The `when` breakage is functional (a date picker stops working), but I think it's acceptable:
+- It's about 20× under Blink's typical 0.001%-of-page-loads threshold for removals
+  ([XSLT intent](https://groups.google.com/a/chromium.org/g/blink-dev/c/CxL4gYZeSJA)). That threshold
+  is a field usage rate; the field estimate is similar (the counter's ~0.002% of page loads × 2–4%).
+- The change is a security fix, which justifies more breakage than usual.
+- 24 of the 30 pages are the gazette, one owner to contact before shipping.
 
-The same tradeoff comes back for every member added to the prototype chain later (see Variants).
+Against: the script looks unmaintained, so the small sites may never fix it. What could overturn
+this: breakage only on interaction, or pages the crawl can't see (see How much the data can tell).
+A browser that doesn't accept it could leave `EventTarget` (or `when`) shadowable instead. The same
+tradeoff comes back for every member added to the prototype chain later (see Variants).
 
 ## What this research did
 
@@ -338,6 +342,10 @@ Firefox's implementation is between the two: every Web IDL member at build time 
 covered as they ship), but not script-added properties. No page in this data shadows a
 script-added property, so the before/after comparison applies to dropping `[LegacyOverrideBuiltIns]`
 too.
+
+With the `when` breakage acceptable, I'd recommend dropping `[LegacyOverrideBuiltIns]`. It meets the
+goal fully, and the `Document`-only variant would keep `Node` and `EventTarget` members such as
+`appendChild` and `addEventListener` clobberable just to spare four sites.
 
 ## Not covered
 
