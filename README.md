@@ -74,7 +74,7 @@ Pages rated worse:
 
 - The `when` calendar script reads `document.when.<select>` with `<form name=when>`.
   - On the Diario Oficial de la Federación (dof.gob.mx, diariooficial.gob.mx,
-    diariooficial.segob.gob.mx; 24 pages), the "Consulta por fecha" date lookup in the sidebar
+    diariooficial.segob.gob.mx; 24 pages), the date lookup calendar in the sidebar
     stays at January with no day grid ([review image](out-chrome/review/053.png)).
   - On madhubanmurli.net, the Date/Month/Year picker shows 1 January instead of today, so "Play"
     plays the wrong day's audio ([review image](out-chrome/review/032.png)).
@@ -88,7 +88,7 @@ Pages rated worse:
   script now works. This run rates it worse (cosmetic), since the reader loses text.
 
 Improved:
-- zipperenzo.nl (3 pages, both browsers): the Google Translate widget loads; today it fails on
+- zipperenzo.nl (3 pages in Chrome, 2 in Firefox): the Google Translate widget loads; today it fails on
   `<form name=cookie>` ([first run's review image](review/a4c882f7e2a4.jpg)).
 - suadmondaily.blogspot.com (both): the sidebar's Translate dropdown and Facebook box render.
 - raridurgapura.org (Firefox only, `head`): Translate loads.
